@@ -25,19 +25,13 @@ import org.springframework.batch.core.configuration.annotation.JobBuilderFactory
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.item.UnexpectedInputException;
-import org.springframework.batch.item.file.FlatFileItemReader;
-import org.springframework.batch.item.file.mapping.BeanWrapperFieldSetMapper;
-import org.springframework.batch.item.file.mapping.DefaultLineMapper;
-import org.springframework.batch.item.file.transform.DelimitedLineTokenizer;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.ResourcePatternResolver;
-import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.core.task.TaskExecutor;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -46,25 +40,25 @@ import rafael.alcocer.caldera.listener.JobCompletionListener;
 import rafael.alcocer.caldera.model.Thing;
 import rafael.alcocer.caldera.spring.batch.step.partition.MultiFilePartitioner;
 import rafael.alcocer.caldera.spring.batch.step.partition.Processor;
+import rafael.alcocer.caldera.spring.batch.step.partition.Reader;
 import rafael.alcocer.caldera.spring.batch.step.partition.Writer;
 
 /**
- * For the String array, I couldn't use the "names" as a variable name
- * because I receive this error:
+ * For the String array, I couldn't use the "names" as a variable name because I
+ * receive this error:
  * 
- * org.springframework.batch.item.file.FlatFileParseException: 
- * Parsing error at line: 3 in 
- * resource=[URL [file:/C:/RAC/workspaceSpringBoot/spring-boot-spring-batch-multifile-partitioner-annotation-based/data/inbound/numbers.txt]], 
+ * org.springframework.batch.item.file.FlatFileParseException: Parsing error at
+ * line: 3 in resource=[URL
+ * [file:/C:/RAC/workspaceSpringBoot/spring-boot-spring-batch-multifile-partitioner-annotation-based/data/inbound/numbers.txt]],
  * input=[00001|One|Number One]
  * 
  * This is because Spring Batch has the following:
  * 
  * public abstract class AbstractLineTokenizer implements LineTokenizer {
-
-        protected String[] names = new String[0];
-        ...
-        
-   }
+ * 
+ * protected String[] names = new String[0]; ...
+ * 
+ * }
  * 
  * Because of the above I used: "nombres"
  * 
@@ -75,111 +69,114 @@ import rafael.alcocer.caldera.spring.batch.step.partition.Writer;
 @Getter
 @Setter
 @EnableBatchProcessing
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @ConfigurationProperties("spring.batch.properties")
 public class BatchConfiguration {
-    
+
     private String[] nombres;
     private String delimiter;
     private int gridSize;
     private int commitInterval;
     private String dir;
-    
-    @Autowired
-    private ResourcePatternResolver resoursePatternResolver;
 
-    @Autowired
-    private JobBuilderFactory job;
-
-    @Autowired
-    private StepBuilderFactory stepBuilderFactory;
-    
     // Partition Job
-    @Bean(name = "partitionJob")
-    public Job partitionerJob() throws UnexpectedInputException, MalformedURLException, ParseException {
+    @Bean
+    public Job partitionJob(JobBuilderFactory job, Step partitionMasterStep,
+            JobCompletionListener jobCompletionListener)
+            throws UnexpectedInputException, MalformedURLException, ParseException {
         return job.get("partitionJob")
-          .start(partitionMasterStep())
-          .listener(jobCompletionListener())
-          .build();
+                  .start(partitionMasterStep)
+                  .listener(jobCompletionListener)
+                  .build();
     }
-    
+
     // Partition Master Step
     @Bean
-    public Step partitionMasterStep() throws UnexpectedInputException, MalformedURLException, ParseException {
+    public Step partitionMasterStep(StepBuilderFactory stepBuilderFactory, Step partitionSlaveStep,
+            TaskExecutor taskExecutor) throws UnexpectedInputException, MalformedURLException, ParseException {
         return stepBuilderFactory.get("partitionSlaveStep")
-                .partitioner("multiFilePartitioner", multiFilePartitioner())
-                .step(partitionSlaveStep())
-                .taskExecutor(taskExecutor())
-                .gridSize(gridSize)
-                .build();
-    }
-    
-    // Partition Slave Step
-    @Bean
-    public Step partitionSlaveStep() throws UnexpectedInputException, MalformedURLException, ParseException {
-        return stepBuilderFactory.get("partitionSlaveStep")
-                .<Thing, JSONObject>chunk(commitInterval) // => commit-interval
-                .reader(itemReader(null))
-                .processor(itemProcessor())
-                .writer(itemWriter())
-                .build();
+                                 .partitioner("multiFilePartitioner", multiFilePartitioner())
+                                 .step(partitionSlaveStep)
+                                 .taskExecutor(taskExecutor)
+                                 .gridSize(gridSize)
+                                 .build();
     }
 
+    // Partition Slave Step
     @Bean
-    public MultiFilePartitioner multiFilePartitioner() {
-        MultiFilePartitioner multiFilePartitioner = new MultiFilePartitioner();
-        multiFilePartitioner.setInboundDir(dir);
-        
-        return multiFilePartitioner;
+    public Step partitionSlaveStep(StepBuilderFactory stepBuilderFactory, Reader itemReader, Processor itemProcessor,
+            Writer itemWriter) throws UnexpectedInputException, MalformedURLException, ParseException {
+        return stepBuilderFactory.get("partitionSlaveStep")
+                                 .<Thing, JSONObject>chunk(commitInterval)
+                                 .reader(itemReader)
+                                 .processor(itemProcessor)
+                                 .writer(itemWriter)
+                                 .build();
     }
 
     @StepScope
     @Bean
-    public FlatFileItemReader<Thing> itemReader(@Value("#{stepExecutionContext['fileResource']}") Resource resource) {
-        FlatFileItemReader<Thing> itemReader = new FlatFileItemReader<>();
-        
-        DefaultLineMapper<Thing> lineMapper = new DefaultLineMapper<Thing>() {
-            {
-                setLineTokenizer(new DelimitedLineTokenizer() {
-                    {
-                        setDelimiter(delimiter);
-                        setNames(nombres);
-                    }
-                });
-                setFieldSetMapper(new BeanWrapperFieldSetMapper<Thing>() {
-                    {
-                        setTargetType(Thing.class);
-                    }
-                });
-            }
-        };
-        
-        itemReader.setResource(resource);
-        itemReader.setLineMapper(lineMapper);
-        itemReader.setLinesToSkip(2);
-        
-        return itemReader;
+    public Reader itemReader(@Value("#{stepExecutionContext['fileResource']}") Resource resource) {
+        return new Reader(resource, delimiter, nombres);
     }
-    
+
     @StepScope
     @Bean
     public Processor itemProcessor() {
         return new Processor();
     }
-    
+
     @StepScope
     @Bean
     public Writer itemWriter() {
         return new Writer();
     }
-    
+
+    @Bean
+    public MultiFilePartitioner multiFilePartitioner() {
+        MultiFilePartitioner multiFilePartitioner = new MultiFilePartitioner(dir);
+
+        return multiFilePartitioner;
+    }
+
+    /**
+     * Configures a {@link ThreadPoolTaskExecutor} to control parallel execution of
+     * the Partition Slave Steps and prevent unbounded thread creation.
+     * 
+     * <p>
+     * Execution behavior with 3 inbound files ({@code animals.txt},
+     * {@code devices.txt}, {@code numbers.txt}):
+     * </p>
+     * 
+     * <ul>
+     * 
+     * <li>{@code corePoolSize = 2}: Processes 2 files concurrently using
+     * {@code slave-pool-1} and {@code slave-pool-2}.</li>
+     * 
+     * <li>{@code maxPoolSize = 6}: Scales up to 6 threads only if the wait queue
+     * reaches full capacity during heavy load spikes.</li>
+     * 
+     * <li>{@code queueCapacity = 200}: Holds the 3rd file (and any additional
+     * incoming files) in the queue until a core thread becomes available.</li>
+     * 
+     * </ul>
+     *
+     * @return the configured {@link TaskExecutor} instance
+     */
     @Bean
     public TaskExecutor taskExecutor() {
-        return new SimpleAsyncTaskExecutor();
+        // return new SimpleAsyncTaskExecutor();
+        ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
+        taskExecutor.setCorePoolSize(2); // 2 files executing simultaneously
+        taskExecutor.setMaxPoolSize(6); // Maximum of threads before spike loads
+        taskExecutor.setQueueCapacity(200); // Wait queue for entry files
+        taskExecutor.setThreadNamePrefix("slave-pool-");
+        taskExecutor.initialize();
+        return taskExecutor;
     }
-    
+
     @Bean
-    public JobCompletionListener jobCompletionListener( ) {
+    public JobCompletionListener jobCompletionListener() {
         return new JobCompletionListener();
     }
 }

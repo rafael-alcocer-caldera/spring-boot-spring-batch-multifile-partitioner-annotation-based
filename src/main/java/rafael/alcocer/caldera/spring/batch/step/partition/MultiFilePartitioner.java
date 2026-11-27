@@ -25,25 +25,26 @@ import org.springframework.batch.core.partition.support.Partitioner;
 import org.springframework.batch.item.ExecutionContext;
 
 /**
- * This Partitioner acts as a Master Step which contains the inbound directory.
- * 
- * This Partitioner returns a Map which contains the ExecutionContext.
- * 
- * This Partitioner will list all the files found in the inbound directory and
- * for
- * 
- * each file, it will create an ExecutionContext.
- * 
- * Each ExecutionContext created will store the file name to be processed.
- * 
+ * Custom {@link Partitioner} used by the Master Step to inspect the inbound
+ * directory and partition incoming files for parallel processing.
+ * <p>
+ * This partitioner lists all files found in the inbound directory and creates
+ * an {@link ExecutionContext} for each file, storing the file resource/name to
+ * be processed. It returns a {@link Map} mapping each partition name to its
+ * corresponding {@link ExecutionContext}.
+ * </p>
+ *
  * @author Rafael Alcocer Caldera
  * @version 1.0
- *
  */
 public class MultiFilePartitioner implements Partitioner {
 
     private static final Logger logger = LoggerFactory.getLogger(MultiFilePartitioner.class);
-    private String inboundDir;
+    private final String inboundDir;
+
+    public MultiFilePartitioner(String inboundDir) {
+        this.inboundDir = inboundDir;
+    }
 
     public Map<String, ExecutionContext> partition(int gridSize) {
         logger.info("##### MultiFilePartitioner...");
@@ -59,19 +60,12 @@ public class MultiFilePartitioner implements Partitioner {
             for (File file : files) {
                 logger.info("##### MultiFilePartitioner... file: " + file);
                 ExecutionContext context = new ExecutionContext();
+                System.out.println("%%%%%% file.toURI(): " + file.toURI());
                 context.put("fileResource", file.toURI().toString());
                 partitionMap.put(file.getName(), context);
             }
         }
 
         return partitionMap;
-    }
-
-    public String getInboundDir() {
-        return inboundDir;
-    }
-
-    public void setInboundDir(String inboundDir) {
-        this.inboundDir = inboundDir;
     }
 }
