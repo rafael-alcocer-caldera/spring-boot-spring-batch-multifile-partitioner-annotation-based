@@ -25,7 +25,7 @@ import rafael.alcocer.caldera.model.Thing;
 
 public class Reader extends FlatFileItemReader<Thing> {
 
-    public Reader(Resource resource, String delimiter, String[] nombres) {
+    public Reader(Resource resource, String delimiter, String[] nombres, int linesToSkip) {
         DefaultLineMapper<Thing> lineMapper = new DefaultLineMapper<Thing>() {
             {
                 setLineTokenizer(new DelimitedLineTokenizer() {
@@ -44,17 +44,17 @@ public class Reader extends FlatFileItemReader<Thing> {
 
         setResource(resource);
         setLineMapper(lineMapper);
-        setLinesToSkip(2);
+        setLinesToSkip(linesToSkip);
     }
-    
+
     @Override
     protected Thing doRead() throws Exception {
         Thing thing = super.doRead();
-        
+
         if (thing != null) {
             System.out.println("##### Reader... doRead()... thing.getName(): " + thing.getName());
         }
-        
+
         return thing;
     }
 }

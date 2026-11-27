@@ -77,6 +77,7 @@ public class BatchConfiguration {
     private String delimiter;
     private int gridSize;
     private int commitInterval;
+    private int linesToSkip;
     private String dir;
 
     // Partition Job
@@ -117,7 +118,7 @@ public class BatchConfiguration {
     @StepScope
     @Bean
     public Reader itemReader(@Value("#{stepExecutionContext['fileResource']}") Resource resource) {
-        return new Reader(resource, delimiter, nombres);
+        return new Reader(resource, delimiter, nombres, linesToSkip);
     }
 
     @StepScope
