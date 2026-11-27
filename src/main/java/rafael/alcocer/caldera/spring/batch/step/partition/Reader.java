@@ -46,4 +46,15 @@ public class Reader extends FlatFileItemReader<Thing> {
         setLineMapper(lineMapper);
         setLinesToSkip(2);
     }
+    
+    @Override
+    protected Thing doRead() throws Exception {
+        Thing thing = super.doRead();
+        
+        if (thing != null) {
+            System.out.println("##### Reader... doRead()... thing.getName(): " + thing.getName());
+        }
+        
+        return thing;
+    }
 }

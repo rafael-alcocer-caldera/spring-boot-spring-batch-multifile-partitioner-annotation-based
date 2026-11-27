@@ -277,57 +277,56 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v2.5.4)
 
-2026-11-27 13:01:43.509  INFO 22079 --- [           main] rafael.alcocer.caldera.Application       : Starting Application using Java 1.8.0_442 on MacBook-Pro-de-Rafael.local with PID 22079 (/Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based/target/classes started by rac in /Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based)
-2026-11-27 13:01:43.511  INFO 22079 --- [           main] rafael.alcocer.caldera.Application       : No active profile set, falling back to default profiles: default
-2026-11-27 13:01:44.100  INFO 22079 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
-2026-11-27 13:01:44.107  INFO 22079 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-27 13:01:44.107  INFO 22079 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.52]
-2026-11-27 13:01:44.144  INFO 22079 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-27 13:01:44.144  INFO 22079 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 606 ms
-2026-11-27 13:01:44.277  INFO 22079 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-27 13:01:44.279  WARN 22079 --- [           main] com.zaxxer.hikari.util.DriverDataSource  : Registered driver with driverClassName=org.hsqldb.jdbcDriver was not found, trying direct instantiation.
-2026-11-27 13:01:44.444  INFO 22079 --- [           main] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Driver does not support get/set network timeout for connections. (característica no soportada)
-2026-11-27 13:01:44.445  INFO 22079 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-27 13:01:44.636  INFO 22079 --- [           main] o.s.b.c.r.s.JobRepositoryFactoryBean     : No database type set, using meta data indicating: HSQL
-2026-11-27 13:01:44.646  INFO 22079 --- [           main] o.s.b.c.l.support.SimpleJobLauncher      : No TaskExecutor has been set, defaulting to synchronous executor.
-2026-11-27 13:01:44.682  INFO 22079 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
-2026-11-27 13:01:44.688  INFO 22079 --- [           main] rafael.alcocer.caldera.Application       : Started Application in 6.436 seconds (JVM running for 6.753)
-2026-11-27 13:01:57.141  INFO 22079 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-27 13:01:57.141  INFO 22079 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-27 13:01:57.142  INFO 22079 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-11-27 13:01:57.186  INFO 22079 --- [nio-8080-exec-1] o.s.b.c.l.support.SimpleJobLauncher      : Job: [SimpleJob: [name=partitionJob]] launched with the following parameters: [{time=1795806117157}]
+2026-11-27 13:42:46.815  INFO 25362 --- [           main] rafael.alcocer.caldera.Application       : Starting Application using Java 1.8.0_442 on MacBook-Pro-de-Rafael.local with PID 25362 (/Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based/target/classes started by rac in /Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based)
+2026-11-27 13:42:46.816  INFO 25362 --- [           main] rafael.alcocer.caldera.Application       : No active profile set, falling back to default profiles: default
+2026-11-27 13:42:47.416  INFO 25362 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-11-27 13:42:47.423  INFO 25362 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27 13:42:47.423  INFO 25362 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.52]
+2026-11-27 13:42:47.468  INFO 25362 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-27 13:42:47.468  INFO 25362 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 626 ms
+2026-11-27 13:42:47.597  INFO 25362 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-27 13:42:47.599  WARN 25362 --- [           main] com.zaxxer.hikari.util.DriverDataSource  : Registered driver with driverClassName=org.hsqldb.jdbcDriver was not found, trying direct instantiation.
+2026-11-27 13:42:47.767  INFO 25362 --- [           main] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Driver does not support get/set network timeout for connections. (característica no soportada)
+2026-11-27 13:42:47.768  INFO 25362 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-27 13:42:47.952  INFO 25362 --- [           main] o.s.b.c.r.s.JobRepositoryFactoryBean     : No database type set, using meta data indicating: HSQL
+2026-11-27 13:42:47.961  INFO 25362 --- [           main] o.s.b.c.l.support.SimpleJobLauncher      : No TaskExecutor has been set, defaulting to synchronous executor.
+2026-11-27 13:42:47.999  INFO 25362 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-11-27 13:42:48.004  INFO 25362 --- [           main] rafael.alcocer.caldera.Application       : Started Application in 6.45 seconds (JVM running for 6.781)
+2026-11-27 13:42:53.049  INFO 25362 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 13:42:53.050  INFO 25362 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27 13:42:53.051  INFO 25362 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-27 13:42:53.094  INFO 25362 --- [nio-8080-exec-1] o.s.b.c.l.support.SimpleJobLauncher      : Job: [SimpleJob: [name=partitionJob]] launched with the following parameters: [{time=1795808573066}]
 ##### BEFORE JOB
-2026-11-27 13:01:57.204  INFO 22079 --- [nio-8080-exec-1] o.s.batch.core.job.SimpleStepHandler     : Executing step: [partitionSlaveStep]
-2026-11-27 13:01:57.211  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner...
-2026-11-27 13:01:57.211  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... inboundDir: data/inbound
-2026-11-27 13:01:57.211  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... dir.isDirectory(): true
-2026-11-27 13:01:57.212  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/devices.txt
+2026-11-27 13:42:53.112  INFO 25362 --- [nio-8080-exec-1] o.s.batch.core.job.SimpleStepHandler     : Executing step: [partitionSlaveStep]
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner...
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... inboundDir: data/inbound
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... dir.isDirectory(): true
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/devices.txt
 %%%%%% file.toURI(): file:/Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based/data/inbound/devices.txt
-2026-11-27 13:01:57.212  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/numbers.txt
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/numbers.txt
 %%%%%% file.toURI(): file:/Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based/data/inbound/numbers.txt
-2026-11-27 13:01:57.212  INFO 22079 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/animals.txt
+2026-11-27 13:42:53.116  INFO 25362 --- [nio-8080-exec-1] r.a.c.s.b.s.p.MultiFilePartitioner       : ##### MultiFilePartitioner... file: data/inbound/animals.txt
 %%%%%% file.toURI(): file:/Users/rac/RAC/GitHub/spring-boot-spring-batch-multifile-partitioner-annotation-based/data/inbound/animals.txt
-##### Processor... process()... thing.getName(): TV
+##### Reader... doRead()... thing.getName(): One
+##### Reader... doRead()... thing.getName(): Dog
+##### Reader... doRead()... thing.getName(): Two
+##### Reader... doRead()... thing.getName(): Cat
+##### Processor... process()... thing.getName(): One
 ##### Processor... process()... thing.getName(): Dog
+##### Processor... process()... jsonObject.toString(): {"description":"Number One","id":"00001","name":"One"}
 ##### Processor... process()... jsonObject.toString(): {"description":"Is a domesticated descendant of the grey wolf","id":"00001","name":"Dog"}
-##### Processor... process()... jsonObject.toString(): {"description":"Is a telecommunication medium used for transmitting moving images in monochrome (black and white), or in color","id":"00001","name":"TV"}
-##### Processor... process()... thing.getName(): Fan
+##### Processor... process()... thing.getName(): Two
 ##### Processor... process()... thing.getName(): Cat
-##### Processor... process()... jsonObject.toString(): {"description":"Is a powered machine used to create a flow of air","id":"00002","name":"Fan"}
+##### Processor... process()... jsonObject.toString(): {"description":"Number Two","id":"00002","name":"Two"}
 ##### Processor... process()... jsonObject.toString(): {"description":"Is a domestic species of small carnivorous mammal","id":"00002","name":"Cat"}
 ##### Writer... write()... Executing: partitionSlaveStep:animals.txt
-##### Writer... write()... Executing: partitionSlaveStep:devices.txt
+##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Is a domesticated descendant of the grey wolf","id":"00001","name":"Dog"}, {"description":"Is a domestic species of small carnivorous mammal","id":"00002","name":"Cat"}]
 ##### Writer... write()... items.size(): 2
-##### Writer... write()... items: [{"description":"Is a telecommunication medium used for transmitting moving images in monochrome (black and white), or in color","id":"00001","name":"TV"}, {"description":"Is a powered machine used to create a flow of air","id":"00002","name":"Fan"}]
+##### Writer... write()... items: [{"description":"Number One","id":"00001","name":"One"}, {"description":"Number Two","id":"00002","name":"Two"}]
 ##### Writer... write()... items.size(): 2
-##### Processor... process()... thing.getName(): Loudspeaker
-##### Processor... process()... jsonObject.toString(): {"description":"Is an electroacoustic transducer","id":"00003","name":"Loudspeaker"}
-##### Processor... process()... thing.getName(): Computer
-##### Processor... process()... jsonObject.toString(): {"description":"Is a machine that can be programmed to carry out sequences of arithmetic or logical operations automatically","id":"00004","name":"Computer"}
-##### Writer... write()... Executing: partitionSlaveStep:devices.txt
-##### Writer... write()... items: [{"description":"Is an electroacoustic transducer","id":"00003","name":"Loudspeaker"}, {"description":"Is a machine that can be programmed to carry out sequences of arithmetic or logical operations automatically","id":"00004","name":"Computer"}]
-##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Lion
+##### Reader... doRead()... thing.getName(): Dolphin
 ##### Processor... process()... thing.getName(): Lion
 ##### Processor... process()... jsonObject.toString(): {"description":"Is a large cat of the genus Panthera native to Africa and India","id":"00003","name":"Lion"}
 ##### Processor... process()... thing.getName(): Dolphin
@@ -335,29 +334,8 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 ##### Writer... write()... Executing: partitionSlaveStep:animals.txt
 ##### Writer... write()... items: [{"description":"Is a large cat of the genus Panthera native to Africa and India","id":"00003","name":"Lion"}, {"description":"is the common name of aquatic mammals within the infraorder Cetacea","id":"00004","name":"Dolphin"}]
 ##### Writer... write()... items.size(): 2
-##### Processor... process()... thing.getName(): Radio
-##### Processor... process()... jsonObject.toString(): {"description":"Is the technology of signaling and communicating using radio waves","id":"00005","name":"Radio"}
-##### Processor... process()... thing.getName(): Antenna
-##### Processor... process()... jsonObject.toString(): {"description":"Is the interface between radio waves propagating through space and electric currents moving in metal conductors","id":"00006","name":"Antenna"}
-##### Writer... write()... Executing: partitionSlaveStep:devices.txt
-##### Writer... write()... items: [{"description":"Is the technology of signaling and communicating using radio waves","id":"00005","name":"Radio"}, {"description":"Is the interface between radio waves propagating through space and electric currents moving in metal conductors","id":"00006","name":"Antenna"}]
-##### Writer... write()... items.size(): 2
-##### Processor... process()... thing.getName(): Puma
-##### Processor... process()... jsonObject.toString(): {"description":"is a wild animal that is a member of the cat family","id":"00005","name":"Puma"}
-##### Processor... process()... thing.getName(): Wolf
-##### Processor... process()... jsonObject.toString(): {"description":"is a large canine native to Eurasia and North America","id":"00006","name":"Wolf"}
-##### Writer... write()... Executing: partitionSlaveStep:animals.txt
-##### Writer... write()... items: [{"description":"is a wild animal that is a member of the cat family","id":"00005","name":"Puma"}, {"description":"is a large canine native to Eurasia and North America","id":"00006","name":"Wolf"}]
-##### Writer... write()... items.size(): 2
-2026-11-27 13:01:57.313  INFO 22079 --- [   slave-pool-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:devices.txt] executed in 94ms
-2026-11-27 13:01:57.313  INFO 22079 --- [   slave-pool-2] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:animals.txt] executed in 93ms
-##### Processor... process()... thing.getName(): One
-##### Processor... process()... jsonObject.toString(): {"description":"Number One","id":"00001","name":"One"}
-##### Processor... process()... thing.getName(): Two
-##### Processor... process()... jsonObject.toString(): {"description":"Number Two","id":"00002","name":"Two"}
-##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
-##### Writer... write()... items: [{"description":"Number One","id":"00001","name":"One"}, {"description":"Number Two","id":"00002","name":"Two"}]
-##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Three
+##### Reader... doRead()... thing.getName(): Four
 ##### Processor... process()... thing.getName(): Three
 ##### Processor... process()... jsonObject.toString(): {"description":"Number Three","id":"00003","name":"Three"}
 ##### Processor... process()... thing.getName(): Four
@@ -365,6 +343,17 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 ##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Number Three","id":"00003","name":"Three"}, {"description":"Numbre Four","id":"00004","name":"Four"}]
 ##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Puma
+##### Reader... doRead()... thing.getName(): Wolf
+##### Processor... process()... thing.getName(): Puma
+##### Processor... process()... jsonObject.toString(): {"description":"is a wild animal that is a member of the cat family","id":"00005","name":"Puma"}
+##### Processor... process()... thing.getName(): Wolf
+##### Processor... process()... jsonObject.toString(): {"description":"is a large canine native to Eurasia and North America","id":"00006","name":"Wolf"}
+##### Writer... write()... Executing: partitionSlaveStep:animals.txt
+##### Writer... write()... items: [{"description":"is a wild animal that is a member of the cat family","id":"00005","name":"Puma"}, {"description":"is a large canine native to Eurasia and North America","id":"00006","name":"Wolf"}]
+##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Five
+##### Reader... doRead()... thing.getName(): Six
 ##### Processor... process()... thing.getName(): Five
 ##### Processor... process()... jsonObject.toString(): {"description":"Number Five","id":"00005","name":"Five"}
 ##### Processor... process()... thing.getName(): Six
@@ -372,6 +361,8 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 ##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Number Five","id":"00005","name":"Five"}, {"description":"Number Six","id":"00006","name":"Six"}]
 ##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Seven
+##### Reader... doRead()... thing.getName(): Eight
 ##### Processor... process()... thing.getName(): Seven
 ##### Processor... process()... jsonObject.toString(): {"description":"Number Seven","id":"00007","name":"Seven"}
 ##### Processor... process()... thing.getName(): Eight
@@ -379,6 +370,9 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 ##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Number Seven","id":"00007","name":"Seven"}, {"description":"Number Eight","id":"00008","name":"Eight"}]
 ##### Writer... write()... items.size(): 2
+2026-11-27 13:42:53.220  INFO 25362 --- [   slave-pool-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:animals.txt] executed in 95ms
+##### Reader... doRead()... thing.getName(): Nine
+##### Reader... doRead()... thing.getName(): Ten
 ##### Processor... process()... thing.getName(): Nine
 ##### Processor... process()... jsonObject.toString(): {"description":"Number Nine","id":"00009","name":"Nine"}
 ##### Processor... process()... thing.getName(): Ten
@@ -386,15 +380,45 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 ##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Number Nine","id":"00009","name":"Nine"}, {"description":"Number Ten","id":"00010","name":"Ten"}]
 ##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Eleven
 ##### Processor... process()... thing.getName(): Eleven
+##### Reader... doRead()... thing.getName(): TV
 ##### Processor... process()... jsonObject.toString(): {"description":"Number Eleven","id":"00011","name":"Eleven"}
 ##### Writer... write()... Executing: partitionSlaveStep:numbers.txt
 ##### Writer... write()... items: [{"description":"Number Eleven","id":"00011","name":"Eleven"}]
 ##### Writer... write()... items.size(): 1
-2026-11-27 13:01:57.329  INFO 22079 --- [   slave-pool-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:numbers.txt] executed in 14ms
-2026-11-27 13:01:57.331  INFO 22079 --- [nio-8080-exec-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep] executed in 127ms
+##### Reader... doRead()... thing.getName(): Fan
+##### Processor... process()... thing.getName(): TV
+##### Processor... process()... jsonObject.toString(): {"description":"Is a telecommunication medium used for transmitting moving images in monochrome (black and white), or in color","id":"00001","name":"TV"}
+##### Processor... process()... thing.getName(): Fan
+##### Processor... process()... jsonObject.toString(): {"description":"Is a powered machine used to create a flow of air","id":"00002","name":"Fan"}
+##### Writer... write()... Executing: partitionSlaveStep:devices.txt
+##### Writer... write()... items: [{"description":"Is a telecommunication medium used for transmitting moving images in monochrome (black and white), or in color","id":"00001","name":"TV"}, {"description":"Is a powered machine used to create a flow of air","id":"00002","name":"Fan"}]
+##### Writer... write()... items.size(): 2
+2026-11-27 13:42:53.226  INFO 25362 --- [   slave-pool-2] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:numbers.txt] executed in 101ms
+##### Reader... doRead()... thing.getName(): Loudspeaker
+##### Reader... doRead()... thing.getName(): Computer
+##### Processor... process()... thing.getName(): Loudspeaker
+##### Processor... process()... jsonObject.toString(): {"description":"Is an electroacoustic transducer","id":"00003","name":"Loudspeaker"}
+##### Processor... process()... thing.getName(): Computer
+##### Processor... process()... jsonObject.toString(): {"description":"Is a machine that can be programmed to carry out sequences of arithmetic or logical operations automatically","id":"00004","name":"Computer"}
+##### Writer... write()... Executing: partitionSlaveStep:devices.txt
+##### Writer... write()... items: [{"description":"Is an electroacoustic transducer","id":"00003","name":"Loudspeaker"}, {"description":"Is a machine that can be programmed to carry out sequences of arithmetic or logical operations automatically","id":"00004","name":"Computer"}]
+##### Writer... write()... items.size(): 2
+##### Reader... doRead()... thing.getName(): Radio
+##### Reader... doRead()... thing.getName(): Antenna
+##### Processor... process()... thing.getName(): Radio
+##### Processor... process()... jsonObject.toString(): {"description":"Is the technology of signaling and communicating using radio waves","id":"00005","name":"Radio"}
+##### Processor... process()... thing.getName(): Antenna
+##### Processor... process()... jsonObject.toString(): {"description":"Is the interface between radio waves propagating through space and electric currents moving in metal conductors","id":"00006","name":"Antenna"}
+##### Writer... write()... Executing: partitionSlaveStep:devices.txt
+##### Writer... write()... items: [{"description":"Is the technology of signaling and communicating using radio waves","id":"00005","name":"Radio"}, {"description":"Is the interface between radio waves propagating through space and electric currents moving in metal conductors","id":"00006","name":"Antenna"}]
+##### Writer... write()... items.size(): 2
+2026-11-27 13:42:53.231  INFO 25362 --- [   slave-pool-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep:devices.txt] executed in 10ms
+2026-11-27 13:42:53.232  INFO 25362 --- [nio-8080-exec-1] o.s.batch.core.step.AbstractStep         : Step: [partitionSlaveStep] executed in 120ms
 ##### BATCH JOB COMPLETED SUCCESSFULLY
-2026-11-27 13:01:57.333  INFO 22079 --- [nio-8080-exec-1] o.s.b.c.l.support.SimpleJobLauncher      : Job: [SimpleJob: [name=partitionJob]] completed with the following parameters: [{time=1795806117157}] and the following status: [COMPLETED] in 135ms
+2026-11-27 13:42:53.235  INFO 25362 --- [nio-8080-exec-1] o.s.b.c.l.support.SimpleJobLauncher      : Job: [SimpleJob: [name=partitionJob]] completed with the following parameters: [{time=1795808573066}] and the following status: [COMPLETED] in 129ms
+
 ```
 
 ## License
