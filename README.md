@@ -208,7 +208,7 @@ Our implementation of `Partitioner` is called `MultiFilePartitioner`:
 ```java
 public class MultiFilePartitioner implements Partitioner {
 
-    private String inboundDir;
+    private final String inboundDir;
     
     public MultiFilePartitioner(String inboundDir) {
         this.inboundDir = inboundDir;
