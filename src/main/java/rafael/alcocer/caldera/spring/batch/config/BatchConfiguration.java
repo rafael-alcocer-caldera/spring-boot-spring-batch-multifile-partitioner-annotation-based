@@ -93,10 +93,11 @@ public class BatchConfiguration {
 
     // Partition Master Step
     @Bean
-    public Step partitionMasterStep(StepBuilderFactory stepBuilderFactory, Step partitionSlaveStep,
-            TaskExecutor taskExecutor) throws UnexpectedInputException, MalformedURLException, ParseException {
-        return stepBuilderFactory.get("partitionSlaveStep")
-                                 .partitioner("multiFilePartitioner", multiFilePartitioner())
+    public Step partitionMasterStep(StepBuilderFactory stepBuilderFactory, MultiFilePartitioner multiFilePartitioner,
+            Step partitionSlaveStep, TaskExecutor taskExecutor)
+            throws UnexpectedInputException, MalformedURLException, ParseException {
+        return stepBuilderFactory.get("partitionMasterStep")
+                                 .partitioner("multiFilePartitioner", multiFilePartitioner)
                                  .step(partitionSlaveStep)
                                  .taskExecutor(taskExecutor)
                                  .gridSize(gridSize)
