@@ -215,7 +215,7 @@ public class MultiFilePartitioner implements Partitioner {
     }
 
     public Map<String, ExecutionContext> partition(int gridSize) {
-        Map<String, ExecutionContext> partitionMap = new HashMap<String, ExecutionContext>();
+        Map<String, ExecutionContext> partitionMap = new HashMap<>();
         File dir = new File(inboundDir);
 
         if (dir.isDirectory()) {

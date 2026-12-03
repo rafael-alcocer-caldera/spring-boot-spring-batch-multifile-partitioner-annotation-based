@@ -50,7 +50,7 @@ public class MultiFilePartitioner implements Partitioner {
         logger.info("##### MultiFilePartitioner...");
         logger.info("##### MultiFilePartitioner... inboundDir: " + inboundDir);
 
-        Map<String, ExecutionContext> partitionMap = new HashMap<String, ExecutionContext>();
+        Map<String, ExecutionContext> partitionMap = new HashMap<>();
         File dir = new File(inboundDir);
         logger.info("##### MultiFilePartitioner... dir.isDirectory(): " + dir.isDirectory());
 
