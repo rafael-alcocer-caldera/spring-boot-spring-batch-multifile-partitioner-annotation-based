@@ -265,6 +265,12 @@ Instead of using `SimpleAsyncTaskExecutor` (which creates an unbounded number of
 * **`queueCapacity = 200`:** Any additional files beyond the core pool size (such as the 3rd file in our test run) wait in the queue until one of the active threads finishes its file.
 * **`maxPoolSize = 6`:** Allows the pool to scale up to 6 concurrent threads only if all 200 queue slots become full during high-volume spikes.
 
+## Class Diagram
+
+<p>
+    <img src="images/ClassDiagram.jpg" alt="Class Diagram" width="700">
+</p>
+
 ## Console output
 
 ```log
